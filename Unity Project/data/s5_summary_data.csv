@@ -1,0 +1,23 @@
+Subject,TrialNum,Phase,MapImage,TargetColor,ZoomMethod,CheckpointsEnabled,ClickIndex,CubeName,TimeOffset_Seconds,CubeMaterial,ClickAccuracy
+5,2,PRACTICE,Practice_Map_2,Red,Selective,FALSE,1,TestCube,7.54,Red,CORRECT
+5,2,PRACTICE,Practice_Map_2,Red,Selective,FALSE,2,TestCube (6),36.22,Red,CORRECT
+5,3,PRACTICE,Practice_Map_3,Yellow,Image,TRUE,3,TestCube (3),10.75,Yellow,CORRECT
+5,3,PRACTICE,Practice_Map_3,Yellow,Image,TRUE,4,TestCube (18),27.34,Yellow,CORRECT
+5,5,PRACTICE,Practice_Map_5,Blue,Selective,TRUE,5,TestCube (12),12.64,Blue,CORRECT
+5,5,PRACTICE,Practice_Map_5,Blue,Selective,TRUE,6,TestCube (2),22.66,Blue,CORRECT
+5,6,PRACTICE,Practice_Map_6,Red,Image,FALSE,7,TestCube (4),8.83,Red,CORRECT
+5,6,PRACTICE,Practice_Map_6,Red,Image,FALSE,8,TestCube (7),15.75,Red,CORRECT
+5,6,PRACTICE,Practice_Map_6,Red,Image,FALSE,9,TestCube (4),27.87,Red,CORRECT
+5,7,REAL,Set_0_Map_1,Yellow,Full,TRUE,10,TestCube (18),33.19,Yellow,CORRECT
+5,8,REAL,Set_0_Map_2,Green,Selective,FALSE,11,TestCube (10),25.08,Green,CORRECT
+5,8,REAL,Set_0_Map_2,Green,Selective,FALSE,12,TestCube (1),38.26,Green,CORRECT
+5,8,REAL,Set_0_Map_2,Green,Selective,FALSE,13,TestCube (8),50.09,Green,CORRECT
+5,9,REAL,Set_0_Map_3,Blue,Image,TRUE,14,TestCube (2),19.82,Blue,CORRECT
+5,9,REAL,Set_0_Map_3,Blue,Image,TRUE,15,TestCube (13),42.59,Blue,CORRECT
+5,9,REAL,Set_0_Map_3,Blue,Image,TRUE,16,TestCube (15),47.38,Blue,CORRECT
+5,10,REAL,Set_0_Map_4,Red,Full,FALSE,17,TestCube (5),40.7,Red,CORRECT
+5,11,REAL,Set_0_Map_5,Yellow,Selective,TRUE,18,TestCube (3),22.59,Yellow,CORRECT
+5,11,REAL,Set_0_Map_5,Yellow,Selective,TRUE,19,TestCube (16),38.97,Yellow,CORRECT
+5,12,REAL,Set_0_Map_6,Green,Image,FALSE,20,TestCube (1),16.36,Green,CORRECT
+5,12,REAL,Set_0_Map_6,Green,Image,FALSE,21,TestCube (8),49.7,Green,CORRECT
+5,12,REAL,Set_0_Map_6,Green,Image,FALSE,22,TestCube (1),53.19,Green,CORRECT

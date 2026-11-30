@@ -14,18 +14,22 @@ output:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 5.5)
 
-# Load required libraries (install if missing)
-packages <- c("tidyverse", "readxl", "knitr", "patchwork")
+packages <- c("tidyverse", "readxl", "knitr", "patchwork", "ez")
 installed <- packages %in% rownames(installed.packages())
-if (any(!installed)) install.packages(packages[!installed])
+if (any(!installed)) {
+  install.packages(packages[!installed], repos = "https://cloud.r-project.org")
+}
 
 library(tidyverse)
 library(readxl)
 library(knitr)
 library(patchwork)
+library(ez)
 
 theme_set(theme_minimal(base_size = 13))
 ```
+
+
 
 ## 1. Data Loading & Cleaning
 
@@ -33,14 +37,16 @@ This section loads the questionnaire Excel workbook and the three participant su
 
 ```{r load-data}
 # 1. Load Questionnaire Data
-q_raw <- read_excel("567 Questionnaires(1-3).xlsx")
+q_raw <- read_excel("567 Questionnaires(1-5).xlsx")
 
 # 2. Load Performance Summary CSVs and assign true Subject IDs from filenames
 s1 <- read_csv("s1_summary_data.csv") %>% mutate(Subject = 1)
 s2 <- read_csv("s2_summary_data.csv") %>% mutate(Subject = 2)
 s3 <- read_csv("s3_summary_data.csv") %>% mutate(Subject = 3)
+s4 <- read_csv("s4_summary_data.csv") %>% mutate(Subject = 4)
+s5 <- read_csv("s5_summary_data.csv") %>% mutate(Subject = 5)
 
-perf_clicks <- bind_rows(s1, s2, s3) %>%
+perf_clicks <- bind_rows(s1, s2, s3, s4, s5) %>%
   filter(Phase == "REAL")
 
 # Create a complete 3 Subjects x 6 REAL Trials grid so trials with 0 clicks are preserved
@@ -54,7 +60,7 @@ trial_design <- tribble(
   12,        "Set_0_Map_6", "Image",     FALSE
 )
 
-full_grid <- expand_grid(Subject = c(1, 2, 3), trial_design)
+full_grid <- expand_grid(Subject = c(1, 2, 3, 4, 5), trial_design)
 
 # Summarize trial-level performance
 trial_perf <- perf_clicks %>%
@@ -179,11 +185,12 @@ tlx_summary <- post_blocks %>%
 
 p_tlx_overall <- ggplot(post_blocks, aes(x = ZoomMethod, y = NASA_TLX_Mean, fill = Checkpoints)) +
   stat_summary(fun = mean, geom = "bar", position = position_dodge(0.75), width = 0.65, alpha = 0.85) +
-  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.75), size = 2.5, alpha = 0.8) +
+  stat_summary(fun.data = mean_se, geom = "errorbar", position = position_dodge(0.75), width = 0.2, linewidth = 0.7) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.08, dodge.width = 0.75), size = 2.2, alpha = 0.75) +
   scale_fill_manual(values = c("With Checkpoints" = "#2b8cbe", "Without Checkpoints" = "#a6bddb")) +
   labs(
     title = "Overall NASA-TLX Workload by Zoom Method & Checkpoints",
-    subtitle = "Bars show group means; dots show individual participant scores (0-20 scale, lower is better)",
+    subtitle = "Bars = mean ± 1 SE; dots = individual participants (0-20 scale, lower is better)",
     x = "Zoom Method",
     y = "Mean NASA-TLX Score",
     fill = "Checkpoint Mode"
@@ -283,12 +290,13 @@ kable(perf_summary_table, caption = "Visual Search Performance Summary Across Zo
 
 p_cubes <- ggplot(trial_perf, aes(x = ZoomMethod, y = Unique_Cubes, fill = Checkpoints)) +
   stat_summary(fun = mean, geom = "bar", position = position_dodge(0.75), width = 0.65, alpha = 0.85) +
-  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.75), size = 2.8) +
-  scale_y_continuous(breaks = 0:5, limits = c(0, 4.8)) +
+  stat_summary(fun.data = mean_se, geom = "errorbar", position = position_dodge(0.75), width = 0.2, linewidth = 0.7) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.08, dodge.width = 0.75), size = 2.2, alpha = 0.75) +
+  scale_y_continuous(breaks = 0:5, limits = c(0, 5.2)) +
   scale_fill_manual(values = c("With Checkpoints" = "#1b9e77", "Without Checkpoints" = "#a6dba0")) +
   labs(
     title = "Unique Target Cubes Found",
-    subtitle = "Higher is better (excludes repeat clicks)",
+    subtitle = "Bars = mean ± 1 SE (higher is better)",
     x = "Zoom Method",
     y = "Unique Cubes Found",
     fill = "Checkpoint Mode"
@@ -296,12 +304,13 @@ p_cubes <- ggplot(trial_perf, aes(x = ZoomMethod, y = Unique_Cubes, fill = Check
 
 p_repeats <- ggplot(trial_perf, aes(x = ZoomMethod, y = Reselections, fill = Checkpoints)) +
   stat_summary(fun = mean, geom = "bar", position = position_dodge(0.75), width = 0.65, alpha = 0.85) +
-  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.75), size = 2.8) +
-  scale_y_continuous(breaks = 0:3, limits = c(0, 2.5)) +
+  stat_summary(fun.data = mean_se, geom = "errorbar", position = position_dodge(0.75), width = 0.2, linewidth = 0.7) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.08, dodge.width = 0.75), size = 2.2, alpha = 0.75) +
+  scale_y_continuous(breaks = 0:3, limits = c(0, 2.8)) +
   scale_fill_manual(values = c("With Checkpoints" = "#d95f02", "Without Checkpoints" = "#fdb863")) +
   labs(
     title = "Re-selection Errors (Repeat Clicks)",
-    subtitle = "Lower is better (0 = no duplicate clicks)",
+    subtitle = "Bars = mean ± 1 SE (lower is better)",
     x = "Zoom Method",
     y = "Mean Repeat Clicks per Trial",
     fill = "Checkpoint Mode"
@@ -313,11 +322,12 @@ p_cubes + p_repeats + plot_layout(guides = "collect") & theme(legend.position = 
 ggplot(trial_perf %>% filter(!is.na(First_Click_Time)), 
        aes(x = ZoomMethod, y = First_Click_Time, fill = Checkpoints)) +
   stat_summary(fun = mean, geom = "bar", position = position_dodge(0.75), width = 0.65, alpha = 0.85) +
-  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.75), size = 2.8) +
+  stat_summary(fun.data = mean_se, geom = "errorbar", position = position_dodge(0.75), width = 0.2, linewidth = 0.7) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.08, dodge.width = 0.75), size = 2.2, alpha = 0.75) +
   scale_fill_manual(values = c("With Checkpoints" = "#7570b3", "Without Checkpoints" = "#bcbddc")) +
   labs(
     title = "Initial Search Speed: Time to First Target Cube (Seconds)",
-    subtitle = "Lower values indicate faster initial target acquisition",
+    subtitle = "Bars = mean ± 1 SE (lower is faster)",
     x = "Zoom Method",
     y = "Time to First Click (s)",
     fill = "Checkpoint Mode"
@@ -348,3 +358,220 @@ ggplot(tradeoff_df, aes(x = Mean_Cubes, y = Mean_TLX, color = ZoomMethod, shape 
     color = "Zoom Method",
     shape = "Checkpoints"
   )
+
+```
+## 4. Statistical Analysis (Repeated-Measures ANOVA & Post-Hoc Tests)
+
+```{r stats-analysis}
+# Prepare factors for ezANOVA
+anova_perf <- trial_perf %>%
+  mutate(
+    Subject = factor(Subject),
+    ZoomMethod = factor(ZoomMethod),
+    Checkpoints = factor(Checkpoints),
+    Condition = factor(Condition)
+  )
+
+anova_tlx <- post_blocks %>%
+  mutate(
+    Subject = factor(Subject),
+    ZoomMethod = factor(ZoomMethod),
+    Checkpoints = factor(Checkpoints),
+    Condition = factor(Condition)
+  )
+
+# ==============================================================================
+# 1. RUN REPEATED-MEASURES ANOVAs
+# ==============================================================================
+res_tlx <- ezANOVA(
+  data = anova_tlx,
+  dv = NASA_TLX_Mean,
+  wid = Subject,
+  within = .(ZoomMethod, Checkpoints),
+  type = 3,
+  detailed = TRUE
+)
+
+res_cubes <- ezANOVA(
+  data = anova_perf,
+  dv = Unique_Cubes,
+  wid = Subject,
+  within = .(ZoomMethod, Checkpoints),
+  type = 3,
+  detailed = TRUE
+)
+
+res_repeats <- ezANOVA(
+  data = anova_perf,
+  dv = Reselections,
+  wid = Subject,
+  within = .(ZoomMethod, Checkpoints),
+  type = 3,
+  detailed = TRUE
+)
+
+complete_subjects <- anova_perf %>%
+  group_by(Subject) %>%
+  filter(!any(is.na(First_Click_Time))) %>%
+  ungroup()
+
+if (n_distinct(complete_subjects$Subject) >= 3) {
+  res_time <- ezANOVA(
+    data = complete_subjects,
+    dv = First_Click_Time,
+    wid = Subject,
+    within = .(ZoomMethod, Checkpoints),
+    type = 3,
+    detailed = TRUE
+  )
+}
+
+# ==============================================================================
+# 2. FORMAT & RENDER COMBINED ANOVA TABLE
+# ==============================================================================
+format_ez <- function(ez_res, measure_name) {
+  ez_res$ANOVA %>%
+    filter(Effect != "(Intercept)") %>%
+    mutate(
+      Measure = measure_name,
+      Effect = recode(Effect,
+        "ZoomMethod" = "Zoom Method",
+        "Checkpoints" = "Checkpoints",
+        "ZoomMethod:Checkpoints" = "Zoom Method × Checkpoints"
+      ),
+      df = sprintf("%d, %d", DFn, DFd),
+      F_val = sprintf("%.2f", F),
+      p_val = ifelse(p < 0.001, "< 0.001", sprintf("%.3f", p)),
+      Sig = ifelse(`p<.05` == "*", "Yes", "No"),
+      ges = sprintf("%.3f", ges)
+    ) %>%
+    select(Measure, Effect, df, `F` = F_val, `p-value` = p_val, ges, Sig)
+}
+
+combined_anova <- bind_rows(
+  format_ez(res_tlx, "NASA-TLX Workload"),
+  format_ez(res_cubes, "Unique Cubes Found"),
+  format_ez(res_repeats, "Re-selection Errors")
+)
+
+if (exists("res_time")) {
+  combined_anova <- bind_rows(
+    combined_anova,
+    format_ez(res_time, "Time to First Cube (s)")
+  )
+}
+
+combined_anova %>%
+  mutate(
+    Effect = ifelse(Sig == "Yes", paste0("**", Effect, " ***"), Effect),
+    `p-value` = ifelse(Sig == "Yes", paste0("**", `p-value`, "**"), `p-value`),
+    Measure = ifelse(duplicated(Measure), "", paste0("**", Measure, "**"))
+  ) %>%
+  select(Measure, Effect, `df (Num, Den)` = df, `F`, `p-value`, `η²G` = ges) %>%
+  kable(
+    align = c("l", "l", "c", "r", "r", "r"),
+    caption = "Combined Repeated-Measures ANOVA Summary (Type III; * indicates p < .05; η²G = Generalized Eta-Squared)"
+  )
+
+# ==============================================================================
+# 3. POST-HOC PAIRWISE COMPARISONS TABLE (BONFERRONI-ADJUSTED)
+# ==============================================================================
+# Helper to extract pairwise t-test matrix + mean differences into a tidy table
+extract_posthoc <- function(df, dv_col, group_col, measure_name, scope_name) {
+  pw <- pairwise.t.test(df[[dv_col]], df[[group_col]], paired = TRUE, p.adjust.method = "bonferroni")
+  
+  # Group means for context
+  means_vec <- df %>%
+    group_by(.data[[group_col]]) %>%
+    summarise(M = mean(.data[[dv_col]], na.rm = TRUE), .groups = "drop") %>%
+    deframe()
+  
+  as.data.frame(as.table(pw$p.value)) %>%
+    filter(!is.na(Freq)) %>%
+    rename(Group1 = Var1, Group2 = Var2, p_adj = Freq) %>%
+    mutate(
+      Measure = measure_name,
+      Scope = scope_name,
+      Comparison = paste(Group1, "vs.", Group2),
+      Mean_Diff = sprintf("%+.2f", means_vec[as.character(Group1)] - means_vec[as.character(Group2)]),
+      Sig = ifelse(p_adj < 0.05, "Yes", "No"),
+      p_formatted = ifelse(p_adj < 0.001, "< 0.001", sprintf("%.3f", p_adj)),
+      p_formatted = ifelse(Sig == "Yes", paste0("**", p_formatted, " ***"), p_formatted)
+    ) %>%
+    select(Measure, Scope, Comparison, `Mean Diff (G1 - G2)` = Mean_Diff, `Adj. p-value` = p_formatted)
+}
+
+# Aggregate by Zoom Method (averaging across Checkpoint modes per subject)
+tlx_zoom <- anova_tlx %>% group_by(Subject, ZoomMethod) %>% summarise(NASA_TLX_Mean = mean(NASA_TLX_Mean), .groups = "drop")
+cubes_zoom <- anova_perf %>% group_by(Subject, ZoomMethod) %>% summarise(Unique_Cubes = mean(Unique_Cubes), .groups = "drop")
+repeats_zoom <- anova_perf %>% group_by(Subject, ZoomMethod) %>% summarise(Reselections = mean(Reselections), .groups = "drop")
+
+posthoc_list <- list(
+  extract_posthoc(tlx_zoom, "NASA_TLX_Mean", "ZoomMethod", "NASA-TLX Workload", "By Zoom Method"),
+  extract_posthoc(anova_tlx, "NASA_TLX_Mean", "Condition", "NASA-TLX Workload", "All 6 Conditions"),
+  extract_posthoc(cubes_zoom, "Unique_Cubes", "ZoomMethod", "Unique Cubes Found", "By Zoom Method"),
+  extract_posthoc(anova_perf, "Unique_Cubes", "Condition", "Unique Cubes Found", "All 6 Conditions"),
+  extract_posthoc(repeats_zoom, "Reselections", "ZoomMethod", "Re-selection Errors", "By Zoom Method"),
+  extract_posthoc(anova_perf, "Reselections", "Condition", "Re-selection Errors", "All 6 Conditions")
+)
+
+if (exists("res_time")) {
+  time_zoom <- complete_subjects %>% group_by(Subject, ZoomMethod) %>% summarise(First_Click_Time = mean(First_Click_Time), .groups = "drop")
+  posthoc_list <- append(posthoc_list, list(
+    extract_posthoc(time_zoom, "First_Click_Time", "ZoomMethod", "Time to First Cube (s)", "By Zoom Method"),
+    extract_posthoc(complete_subjects, "First_Click_Time", "Condition", "Time to First Cube (s)", "All 6 Conditions")
+  ))
+}
+
+combined_posthoc <- bind_rows(posthoc_list) %>%
+  mutate(
+    # Keep Measure & Scope clean by hiding repeated labels
+    Group_ID = paste(Measure, Scope),
+    Measure = ifelse(duplicated(Measure), "", paste0("**", Measure, "**")),
+    Scope = ifelse(duplicated(Group_ID), "", Scope)
+  ) %>%
+  select(-Group_ID)
+
+kable(
+  combined_posthoc,
+  align = c("l", "l", "l", "r", "r"),
+  caption = "Post-Hoc Paired t-Test Comparisons (Bonferroni-Adjusted; * indicates p < .05)"
+)
+
+# ==============================================================================
+# 4. NON-PARAMETRIC CHECK TABLE (FRIEDMAN + WILCOXON POST-HOC)
+# ==============================================================================
+friedman_cubes <- friedman.test(Unique_Cubes ~ Condition | Subject, data = anova_perf)
+wilcox_cubes <- pairwise.wilcox.test(anova_perf[["Unique_Cubes"]], anova_perf[["Condition"]], paired = TRUE, p.adjust.method = "bonferroni")
+
+nonparam_df <- as.data.frame(as.table(wilcox_cubes$p.value)) %>%
+  filter(!is.na(Freq)) %>%
+  mutate(
+    Test = "Pairwise Wilcoxon Signed-Rank",
+    Comparison = paste(Var1, "vs.", Var2),
+    Statistic = "—",
+    `p-value (Bonferroni)` = ifelse(Freq < 0.05, sprintf("**%.3f ***", Freq), sprintf("%.3f", Freq))
+  ) %>%
+  select(Test, Comparison, Statistic, `p-value (Bonferroni)`)
+
+# Prepend overall Friedman omnibus test as the top row
+friedman_row <- tibble(
+  Test = "**Friedman Omnibus Test**",
+  Comparison = "All 6 Conditions (Unique Cubes)",
+  Statistic = sprintf("χ²(%d) = %.2f", friedman_cubes$parameter, friedman_cubes$statistic),
+  `p-value (Bonferroni)` = ifelse(
+    friedman_cubes$p.value < 0.05,
+    sprintf("**%.3f ***", friedman_cubes$p.value),
+    sprintf("%.3f", friedman_cubes$p.value)
+  )
+)
+
+bind_rows(friedman_row, nonparam_df) %>%
+  kable(
+    align = c("l", "l", "c", "r"),
+    caption = "Non-Parametric Verification on Unique Cubes Found (* indicates p < .05)"
+  )
+```
+
+
+

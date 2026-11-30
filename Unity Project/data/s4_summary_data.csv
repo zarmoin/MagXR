@@ -1,6 +1,6 @@
 Subject,TrialNum,Phase,MapImage,TargetColor,ZoomMethod,CheckpointsEnabled,ClickIndex,CubeName,TimeOffset_Seconds,CubeMaterial,ClickAccuracy
-1,8,REAL,Set_0_Map_2,Green,Selective,False,1,TestCube (10),18.15,Green,CORRECT
-1,9,REAL,Set_0_Map_3,Blue,Image,True,2,TestCube (2),52.03,Blue,CORRECT
-1,10,REAL,Set_0_Map_4,Red,Full,False,3,TestCube,52.42,Red,CORRECT
-1,11,REAL,Set_0_Map_5,Yellow,Selective,True,4,TestCube (16),8.01,Yellow,CORRECT
-1,12,REAL,Set_0_Map_6,Green,Image,False,5,TestCube (10),16.51,Green,CORRECT
+4,8,REAL,Set_0_Map_2,Green,Selective,FALSE,1,TestCube (10),18.15,Green,CORRECT
+4,9,REAL,Set_0_Map_3,Blue,Image,TRUE,2,TestCube (2),52.03,Blue,CORRECT
+4,10,REAL,Set_0_Map_4,Red,Full,FALSE,3,TestCube,52.42,Red,CORRECT
+4,11,REAL,Set_0_Map_5,Yellow,Selective,TRUE,4,TestCube (16),8.01,Yellow,CORRECT
+4,12,REAL,Set_0_Map_6,Green,Image,FALSE,5,TestCube (10),16.51,Green,CORRECT

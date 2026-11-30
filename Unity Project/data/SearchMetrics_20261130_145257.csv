@@ -1,0 +1,55 @@
+Click Index,Map Name,Cube Identifier Name,Elapsed Trial Time (s),Material Name,Is Repeat,Occurrence Number
+1,Practice_Map_2,TestCube,7.54,Red,False,1
+2,Practice_Map_2,TestCube (6),36.22,Red,False,1
+3,Practice_Map_3,TestCube (3),10.75,Yellow,False,1
+4,Practice_Map_3,TestCube (18),27.34,Yellow,False,1
+5,Practice_Map_5,TestCube (12),12.64,Blue,False,1
+6,Practice_Map_5,TestCube (2),22.66,Blue,False,1
+7,Practice_Map_6,TestCube (4),8.83,Red,False,1
+8,Practice_Map_6,TestCube (7),15.75,Red,False,1
+9,Practice_Map_6,TestCube (4),27.87,Red,True,2
+10,Set_0_Map_1,TestCube (18),33.19,Yellow,False,1
+11,Set_0_Map_2,TestCube (10),25.08,Green,False,1
+12,Set_0_Map_2,TestCube (1),38.26,Green,False,1
+13,Set_0_Map_2,TestCube (8),50.09,Green,False,1
+14,Set_0_Map_3,TestCube (2),19.82,Blue,False,1
+15,Set_0_Map_3,TestCube (13),42.59,Blue,False,1
+16,Set_0_Map_3,TestCube (15),47.38,Blue,False,1
+17,Set_0_Map_4,TestCube (5),40.70,Red,False,1
+18,Set_0_Map_5,TestCube (3),22.59,Yellow,False,1
+19,Set_0_Map_5,TestCube (16),38.97,Yellow,False,1
+20,Set_0_Map_6,TestCube (1),16.36,Green,False,1
+21,Set_0_Map_6,TestCube (8),49.70,Green,False,1
+22,Set_0_Map_6,TestCube (1),53.19,Green,True,2
+
+Map Name,Cube Identifier Name,Total Selection Occurrences,Repeat Counts
+Practice_Map_2,TestCube,1,0
+Practice_Map_2,TestCube (6),1,0
+Practice_Map_3,TestCube (3),1,0
+Practice_Map_3,TestCube (18),1,0
+Practice_Map_5,TestCube (12),1,0
+Practice_Map_5,TestCube (2),1,0
+Practice_Map_6,TestCube (4),2,1
+Practice_Map_6,TestCube (7),1,0
+Set_0_Map_1,TestCube (18),1,0
+Set_0_Map_2,TestCube (10),1,0
+Set_0_Map_2,TestCube (1),1,0
+Set_0_Map_2,TestCube (8),1,0
+Set_0_Map_3,TestCube (2),1,0
+Set_0_Map_3,TestCube (13),1,0
+Set_0_Map_3,TestCube (15),1,0
+Set_0_Map_4,TestCube (5),1,0
+Set_0_Map_5,TestCube (3),1,0
+Set_0_Map_5,TestCube (16),1,0
+Set_0_Map_6,TestCube (1),2,1
+Set_0_Map_6,TestCube (8),1,0
+
+Checkpoints Placed,Checkpoints Removed,Checkpoints Cycled (Loaded),Total Checkpoint Actions
+4,0,1,5
+
+Checkpoint Action Index,Map Name,Elapsed Trial Time (s),Action Type,Details
+1,Set_0_Map_3,37.15,Placed,Slot:1
+2,Set_0_Map_3,49.40,Placed,Slot:2
+3,Set_0_Map_3,52.98,Placed,Slot:3
+4,Set_0_Map_5,48.50,Placed,Slot:1
+5,Set_0_Map_5,59.70,CycledToSlot:1,TotalActive:1
