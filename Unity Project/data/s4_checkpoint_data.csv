@@ -1,0 +1,18 @@
+Click Index,Map Name,Cube Identifier Name,Elapsed Trial Time (s),Material Name,Is Repeat,Occurrence Number
+1,Set_0_Map_2,TestCube (10),18.15,Green,False,1
+2,Set_0_Map_3,TestCube (2),52.03,Blue,False,1
+3,Set_0_Map_4,TestCube,52.42,Red,False,1
+4,Set_0_Map_5,TestCube (16),8.01,Yellow,False,1
+5,Set_0_Map_6,TestCube (10),16.51,Green,False,1
+
+Map Name,Cube Identifier Name,Total Selection Occurrences,Repeat Counts
+Set_0_Map_2,TestCube (10),1,0
+Set_0_Map_3,TestCube (2),1,0
+Set_0_Map_4,TestCube,1,0
+Set_0_Map_5,TestCube (16),1,0
+Set_0_Map_6,TestCube (10),1,0
+
+Checkpoints Placed,Checkpoints Removed,Checkpoints Cycled (Loaded),Total Checkpoint Actions
+0,0,0,0
+
+Checkpoint Action Index,Map Name,Elapsed Trial Time (s),Action Type,Details

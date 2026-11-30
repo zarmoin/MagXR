@@ -1,0 +1,59 @@
+Click Index,Map Name,Cube Identifier Name,Elapsed Trial Time (s),Material Name,Is Repeat,Occurrence Number
+1,Practice_Map_1,TestCube (8),0.00,Red,False,1
+2,Practice_Map_1,TestCube (8),0.00,Red,True,2
+3,Practice_Map_1,TestCube (8),0.00,Red,True,3
+4,Practice_Map_1,TestCube (8),0.00,Red,True,4
+5,Practice_Map_1,TestCube (8),0.00,Red,True,5
+6,Practice_Map_1,TestCube (8),0.00,Red,True,6
+7,Practice_Map_1,TestCube (8),0.00,Red,True,7
+
+Map Name,Cube Identifier Name,Total Selection Occurrences,Repeat Counts
+Practice_Map_1,TestCube (8),7,6
+
+Checkpoints Placed,Checkpoints Removed,Checkpoints Cycled (Loaded),Total Checkpoint Actions
+8,8,27,43
+
+Checkpoint Action Index,Map Name,Elapsed Trial Time (s),Action Type,Details
+1,Practice_Map_1,0.00,Placed,Slot:1
+2,Practice_Map_1,0.00,Placed,Slot:2
+3,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+4,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+5,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+6,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+7,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+8,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+9,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+10,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+11,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+12,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+13,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+14,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+15,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+16,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:2
+17,Practice_Map_1,0.00,Removed,ActiveCount:1
+18,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:1
+19,Practice_Map_1,0.00,Placed,Slot:2
+20,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+21,Practice_Map_1,0.00,Placed,Slot:3
+22,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:3
+23,Practice_Map_1,0.00,Placed,Slot:4
+24,Practice_Map_1,0.00,Placed,Slot:5
+25,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:5
+26,Practice_Map_1,0.00,Removed,ActiveCount:4
+27,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:4
+28,Practice_Map_1,0.00,CycledToSlot:2,TotalActive:4
+29,Practice_Map_1,0.00,Placed,Slot:5
+30,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:5
+31,Practice_Map_1,0.00,Removed,ActiveCount:4
+32,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:4
+33,Practice_Map_1,0.00,Removed,ActiveCount:3
+34,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:3
+35,Practice_Map_1,0.00,Removed,ActiveCount:2
+36,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+37,Practice_Map_1,0.00,Removed,ActiveCount:1
+38,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:1
+39,Practice_Map_1,0.00,Placed,Slot:2
+40,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:2
+41,Practice_Map_1,0.00,Removed,ActiveCount:1
+42,Practice_Map_1,0.00,CycledToSlot:1,TotalActive:1
+43,Practice_Map_1,0.00,Removed,ActiveCount:0
